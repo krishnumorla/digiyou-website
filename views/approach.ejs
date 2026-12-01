@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="wrap rv">
+    <p class="tiny dim fade">Our approach</p>
+    <h1 style="margin-top:24px"><span class="ln"><span>Clear thinking.</span></span><span class="ln"><span class="dim">Real results.</span></span></h1>
+    <div class="row">
+      <p class="fade">Good marketing shouldn't be confusing. We follow five simple steps and keep you involved the whole way.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap process">
+    <% site.process.forEach((p, i) => { %>
+      <div class="step rv"><h3><small><%= String(i + 1).padStart(2, '0') %></small><span class="ln"><span><%= p.step %></span></span></h3><p class="fade"><%= p.text %></p></div>
+    <% }) %>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap story">
+    <div class="txt" data-words>
+      <p>Every month you get a report you can actually read: what we did, what it achieved, and what we'll do next.</p>
+      <p>No vanity metrics. No jargon. Just the numbers that matter to your business.</p>
+    </div>
+    <div class="frame fade"><img src="/img/work-office.jpg" alt="" data-speed="-0.5"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="diff-head rv"><h2><span class="ln"><span>Our promise.</span></span></h2></div>
+    <div class="diff">
+      <% site.differentiators.forEach(d => { %>
+        <div class="diff-row fade"><span class="n"><%= d.n %></span><h3><%= d.title %></h3><p><%= d.text %></p></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/faq') %>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

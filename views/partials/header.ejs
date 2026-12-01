@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | <%= site.brand.name %></title>
+  <meta name="description" content="DigiYou is a digital marketing agency in Visakhapatnam and Hyderabad: SEO, ads, social media, websites, branding, video and WhatsApp Business API.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="/img/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="intro" aria-hidden="true"><img src="/img/logo-mark.svg" alt=""><div class="bar"></div></div>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="/" class="brand" aria-label="DigiYou home">
+      <img class="mark" src="/img/logo-mark.svg" alt="">
+      <img class="word word-l" src="/img/logo-word.svg" alt="DigiYou">
+      <img class="word word-d" src="/img/logo-word-dark.svg" alt="">
+    </a>
+    <nav class="pill-nav" aria-label="Main">
+      <% site.nav.forEach(l => { %><a href="<%= l.href %>" class="<%= path === l.href ? 'active' : '' %>"><%= l.label %></a><% }) %>
+    </nav>
+    <div class="nav-right">
+      <a href="/contact" class="btn btn-nav">Contact <span class="arrow">↗</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu">
+  <nav aria-label="Mobile">
+    <% site.nav.forEach(l => { %><a href="<%= l.href %>" class="<%= path === l.href ? 'active' : '' %>"><%= l.label %></a><% }) %>
+  </nav>
+  <div class="dim"><a href="mailto:<%= site.brand.email %>"><%= site.brand.email %></a><br><a href="tel:<%= site.brand.phoneRaw %>"><%= site.brand.phone %></a></div>
+</div>
+<main id="main">

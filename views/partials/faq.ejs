@@ -1,0 +1,16 @@
+<section class="sec light round-b">
+  <div class="wrap faq-wrap">
+    <div class="rv">
+      <span class="label">FAQ</span>
+      <h2 style="margin-top:26px"><span class="ln"><span>Have</span></span><span class="ln"><span>questions?</span></span></h2>
+      <div class="contact-mini dim">Can't find what you need?<br>
+        <a href="mailto:<%= site.brand.email %>"><%= site.brand.email %></a><br>
+        <a href="tel:<%= site.brand.phoneRaw %>"><%= site.brand.phone %></a></div>
+    </div>
+    <div class="faq fade">
+      <% site.faqs.forEach(f => { %>
+        <details><summary><%= f.q %></summary><div class="ans"><p><%= f.a %></p></div></details>
+      <% }) %>
+    </div>
+  </div>
+</section>

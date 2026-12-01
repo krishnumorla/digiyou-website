@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="wrap rv">
+    <p class="tiny dim fade">About DigiYou</p>
+    <h1 style="margin-top:24px"><span class="ln"><span>Beyond boundaries.</span></span><span class="ln"><span class="dim">Beyond brands.</span></span></h1>
+    <div class="row">
+      <p class="fade">Since <%= site.brand.founded %>, we've helped businesses in Andhra Pradesh, Telangana and beyond grow online, with ideas that start conversations and campaigns that bring results.</p>
+      <a href="/contact" class="btn fade"><span class="dot"><img src="/img/logo-mark.svg" alt=""></span>Work with us</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap story">
+    <div class="txt" data-words>
+      <p>DigiYou began with a simple belief: every business, big or small, deserves marketing that feels made for it.</p>
+      <p>What started as a small team in Visakhapatnam is now a full-service agency with a second office in Hyderabad.</p>
+      <p>Strategists, designers, writers, filmmakers and developers work side by side, so your brand speaks with one clear voice everywhere.</p>
+    </div>
+    <div class="frame fade"><img src="/img/story-dunes.jpg" alt="" data-speed="-0.5"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="stats" style="margin-top:0">
+      <div class="stat fade"><b data-count="150" data-suf="+">150+</b><span>Projects delivered</span></div>
+      <div class="stat fade"><b data-count="4.9" data-dec="1" data-suf="/5">4.9/5</b><span>Client rating</span></div>
+      <div class="stat fade"><b data-count="2020" data-from="1990">2020</b><span>Founded</span></div>
+      <div class="stat fade"><b>2</b><span>Offices</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light round-b">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="label">How we think</span>
+      <h2><span class="ln"><span>What we</span></span><span class="ln"><span><em>believe in.</em></span></span></h2>
+    </div>
+    <div class="diff">
+      <% site.values.forEach((v, i) => { %>
+        <div class="diff-row fade"><span class="n">0<%= i + 1 %></span><h3><%= v.title %></h3><p><%= v.text %></p></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:150px">
+  <div class="wrap">
+    <div class="diff-head rv"><h2><span class="ln"><span>Two cities.</span></span><span class="ln"><span class="dim">One team.</span></span></h2></div>
+    <div class="offices">
+      <% site.brand.offices.forEach(o => { %>
+        <div class="office fade"><h3><%= o.city %></h3><div><p><%= o.address %></p><p style="margin-top:12px"><a href="tel:<%= site.brand.phoneRaw %>"><%= site.brand.phone %></a></p></div></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

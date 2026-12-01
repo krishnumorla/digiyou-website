@@ -1,0 +1,27 @@
+<%- include('partials/header') %>
+<% const cats = ['All', ...new Set(site.work.map(w => w.cat))]; %>
+<section class="page-hero">
+  <div class="wrap rv">
+    <p class="tiny dim fade">The work</p>
+    <h1 style="margin-top:24px"><span class="ln"><span>150+ projects.</span></span><span class="ln"><span class="dim">None of them ordinary.</span></span></h1>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="filters fade" data-target="#workGrid">
+      <% cats.forEach((c, i) => { %><button class="chip-btn <%= i === 0 ? 'on' : '' %>" data-f="<%= c %>"><%= c %></button><% }) %>
+    </div>
+    <div class="masonry" id="workGrid">
+      <% site.work.forEach(w => { %>
+        <div class="item fade" data-cat="<%= w.cat %>">
+          <div class="tile"><img src="<%= w.img %>" alt="<%= w.title %>" loading="lazy"><span class="cap">View project ↗</span></div>
+          <div class="meta"><b style="font-weight:400"><%= w.title %></b><span><%= w.cat %></span></div>
+        </div>
+      <% }) %>
+    </div>
+    <p class="note">Sample tiles using images from digiyou.in. Replace with real case studies.</p>
+  </div>
+</section>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

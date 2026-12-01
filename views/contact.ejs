@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="wrap rv">
+    <p class="tiny dim fade">Contact</p>
+    <h1 style="margin-top:24px"><span class="ln"><span>Let's build</span></span><span class="ln"><span class="dim">something big.</span></span></h1>
+  </div>
+</section>
+
+<section class="sec light round-b" id="project-form">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <h2 style="font-size:clamp(34px,3.6vw,54px);margin-bottom:40px"><span class="ln"><span>Say hello.</span></span></h2>
+      <div class="contact-list fade">
+        <a href="mailto:<%= site.brand.email %>"><small>Email</small><%= site.brand.email %></a>
+        <a href="tel:<%= site.brand.phoneRaw %>"><small>Phone</small><%= site.brand.phone %></a>
+        <a href="<%= site.brand.whatsapp %>" target="_blank" rel="noopener"><small>WhatsApp</small>Chat with us ↗</a>
+        <% site.brand.offices.forEach(o => { %><div><small><%= o.city %></small><%= o.address %></div><% }) %>
+      </div>
+    </div>
+
+    <form class="form fade" method="post" action="/contact#project-form" novalidate>
+      <% if (sent) { %><div class="alert ok">Thanks! Your message is in. We'll get back to you within one working day.</div><% } %>
+      <% if (errors.length) { %><div class="alert err"><% errors.forEach(e => { %><div><%= e %></div><% }) %></div><% } %>
+      <div class="row">
+        <label class="field"><span>Your name*</span><input name="name" required maxlength="100" value="<%= form.name || '' %>"></label>
+        <label class="field"><span>Email*</span><input name="email" type="email" required maxlength="150" value="<%= form.email || '' %>"></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Phone</span><input name="phone" type="tel" maxlength="30" value="<%= form.phone || '' %>"></label>
+        <label class="field"><span>Service</span>
+          <select name="service">
+            <option value="">Choose one</option>
+            <% site.services.forEach(s => { %><option <%= form.service === s.title ? 'selected' : '' %>><%= s.title %></option><% }) %>
+            <option <%= form.service === 'Not sure yet' ? 'selected' : '' %>>Not sure yet</option>
+          </select>
+        </label>
+      </div>
+      <fieldset class="opts">
+        <legend>Monthly budget</legend>
+        <% ['Under ₹25k', '₹25k – ₹75k', '₹75k – ₹2L', '₹2L+'].forEach(b => { %>
+          <label><input type="radio" name="budget" value="<%= b %>" <%= form.budget === b ? 'checked' : '' %>><span><%= b %></span></label>
+        <% }) %>
+      </fieldset>
+      <label class="field"><span>Tell us about your idea*</span><textarea name="message" rows="4" required maxlength="3000"><%= form.message || '' %></textarea></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div><button class="btn btn-dark" type="submit">Send message <span class="arrow">→</span></button></div>
+    </form>
+  </div>
+</section>
+<div style="height:60px"></div>
+<%- include('partials/footer') %>

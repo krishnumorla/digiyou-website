@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<section class="page-hero">
+  <div class="wrap rv">
+    <p class="tiny dim fade">Services</p>
+    <h1 style="margin-top:24px"><span class="ln"><span>What we</span></span><span class="ln"><span class="dim">create.</span></span></h1>
+    <div class="row">
+      <p class="fade">Pick one service or bring us in end to end. Every plan is shaped around your goals, your audience and your budget.</p>
+      <div class="filters fade" style="margin:0">
+        <% site.services.forEach(s => { %><a class="chip-btn" style="display:inline-flex;align-items:center" href="#<%= s.id %>"><%= s.title %></a><% }) %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec light round-b">
+  <div class="wrap">
+    <% site.services.forEach((s, i) => { %>
+      <article class="svc-row" id="<%= s.id %>">
+        <span class="n fade"><%= String(i + 1).padStart(2, '0') %></span>
+        <div class="rv">
+          <h2><span class="ln"><span><%= s.title %></span></span></h2>
+          <p class="fade"><%= s.blurb %></p>
+          <div class="chips fade"><% s.items.forEach(it => { %><span><%= it %></span><% }) %></div>
+        </div>
+        <div class="im fade"><img src="<%= s.img %>" alt="<%= s.title %>" loading="lazy" data-speed="-0.4"></div>
+      </article>
+    <% }) %>
+  </div>
+</section>
+<div style="height:60px"></div>
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>

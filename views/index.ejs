@@ -1,0 +1,170 @@
+<%- include('partials/header') %>
+<%
+  const cols = [[], [], [], []];
+  site.work.forEach((w, i) => cols[i % 4].push(w));
+  const speeds = [-1.2, 0.6, -0.8, 1];
+%>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap rv">
+    <span class="badge fade"><img src="/img/logo-mark.svg" alt="">Marketing that feels made for you.</span>
+    <p class="eyebrow fade">Digital marketing agency · Vizag &amp; Hyderabad</p>
+    <h1><span class="ln"><span>We spark ideas.</span></span><span class="ln"><span>You grow faster.</span></span></h1>
+    <p class="lead fade">DigiYou brings strategy, creative and technology together so your brand gets noticed, gets chosen and keeps growing.</p>
+    <p class="fade">From the first idea to the final campaign report, we plan, design and run marketing built around your business.</p>
+    <div class="btns fade">
+      <a href="/contact" class="btn"><span class="dot"><img src="/img/logo-mark.svg" alt=""></span>Start a project</a>
+      <a href="/work" class="btn btn-ghost">Explore our work</a>
+    </div>
+    <p class="tiny tag fade">Beyond boundaries · Beyond brands</p>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <% for (let k = 0; k < 2; k++) { site.services.forEach(s => { %><span><%= s.title %></span><% }) } %>
+    </div>
+  </div>
+  <div class="showcase">
+    <% cols.forEach((col, ci) => { %>
+      <div class="col" data-speed="<%= speeds[ci] %>">
+        <% [...col, ...col].forEach(w => { %>
+          <a href="/work" class="tile" style="aspect-ratio:<%= w.tall ? '4/5' : '16/11' %>"><img src="<%= w.img %>" alt="<%= w.title %>" loading="lazy"><span class="cap"><%= w.title %> ↗</span></a>
+        <% }) %>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="sec statement">
+  <div class="wrap">
+    <h2 class="rv"><span class="ln"><span>Your brand is one of a kind.</span></span><span class="ln"><span class="dim">Your marketing should be too.</span></span></h2>
+    <div class="web">
+      <img class="hand" src="/img/art-hand.jpg" alt="">
+      <svg viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
+        <line x1="250" y1="160" x2="420" y2="60"/><line x1="250" y1="160" x2="600" y2="210"/>
+        <line x1="250" y1="160" x2="880" y2="330"/><line x1="250" y1="160" x2="330" y2="520"/>
+        <line x1="250" y1="160" x2="700" y2="590"/>
+      </svg>
+      <span class="node" style="left:42%;top:7%">Strategy &amp; planning</span>
+      <span class="node" style="left:60%;top:32%">Creative &amp; content</span>
+      <span class="node" style="left:84%;top:52%">Performance</span>
+      <span class="node" style="left:33%;top:84%">Technology &amp; data</span>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap story">
+    <div class="txt" data-words>
+      <p>You don't need another agency that posts and disappears. You don't need marketing that looks like everyone else's.</p>
+      <p>You need a team that understands your business, and a plan that turns attention into enquiries.</p>
+      <p>That's what we build: strategy, design, content and technology working together for your brand.</p>
+    </div>
+    <div class="frame fade"><img src="/img/story-room.jpg" alt="" data-speed="-0.5"></div>
+  </div>
+</section>
+
+<!-- SERVICES (light) -->
+<section class="sec light">
+  <div class="sec-head rv">
+    <span class="label">What we do</span>
+    <h2><span class="ln"><span>Marketing built</span></span><span class="ln"><span><em>around your business.</em></span></span></h2>
+    <p class="dim fade">We don't sell fixed packages. Every brand has different goals, audiences and budgets, so we build what makes sense for you.</p>
+  </div>
+  <div class="bento">
+    <% site.services.slice(0, 2).forEach(s => { %>
+      <div class="bento-row two fade">
+        <a href="/services#<%= s.id %>" class="card">
+          <i class="ico"><%= s.icon %></i>
+          <h3><%= s.title %></h3>
+          <p><b><%= s.blurb.split('.')[0] %>.</b></p>
+          <div class="chips"><% s.items.forEach(it => { %><span><%= it %></span><% }) %></div>
+        </a>
+        <div class="card img"><img src="<%= s.img %>" alt="<%= s.title %>" loading="lazy"></div>
+      </div>
+    <% }) %>
+    <% [site.services.slice(2, 5), site.services.slice(5, 8)].forEach((row, ri) => { %>
+      <div class="bento-row three fade">
+        <% row.forEach((s, i) => { const other = site.services[(site.services.indexOf(s) + 3) % 8]; %>
+          <a href="/services#<%= s.id %>" class="card">
+            <h3><%= s.title %></h3>
+            <p><b><%= s.blurb %></b></p>
+            <div class="chips"><% s.items.slice(0, 3).forEach(it => { %><span><%= it %></span><% }) %><span>+<%= Math.max(s.items.length - 3, 1) %> ↗</span></div>
+            <div class="peek"><img src="<%= s.img %>" alt="" loading="lazy"><img src="<%= other.img %>" alt="" loading="lazy"></div>
+          </a>
+        <% }) %>
+      </div>
+    <% }) %>
+    <div class="center" style="margin-top:30px"><a href="/services" class="btn btn-dark">See all services <span class="arrow">→</span></a></div>
+  </div>
+</section>
+
+<!-- BELIEVE -->
+<section class="sec believe">
+  <div class="wrap">
+    <p class="tiny dim fade">What we believe</p>
+    <h2 class="rv" style="margin-top:24px"><span class="ln"><span>Simple to understand.</span></span><span class="ln"><span>Built to perform.</span></span></h2>
+    <div class="collage">
+      <% const art = ['/img/art-glow.jpg','/img/art-portal.jpg','/img/svc-web.jpg','/img/art-halo.jpg','/img/art-motion.jpg','/img/work-surf.jpg'];
+         site.values.forEach((v, i) => { %>
+        <figure class="fade <%= i === 2 ? 'big' : '' %> <%= i % 2 ? 'up' : '' %>">
+          <div class="im"><img src="<%= art[i] %>" alt="" loading="lazy"></div>
+          <figcaption><%= v.title %><small><%= v.text %></small></figcaption>
+        </figure>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY + NUMBERS -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap philo">
+    <div class="side fade">DigiYou<br>Digital Agency<br><span class="dim">Philosophy</span></div>
+    <div>
+      <h2 data-words>Good marketing shouldn't feel complicated. It should be <em>clear,</em> <em>honest</em> and <em>measurable.</em></h2>
+      <div class="cols">
+        <div class="fade"><p class="dim">Behind every campaign there should be a clear reason. <b style="color:var(--ink)">We turn big goals into simple plans.</b></p><a href="/approach" class="link">How we work <span class="arrow">→</span></a></div>
+        <div class="fade"><p class="tiny dim">Our numbers</p><p>What started in Visakhapatnam in <%= site.brand.founded %> is now a two-city team working with brands across India and beyond.</p></div>
+      </div>
+      <div class="stats">
+        <div class="stat fade"><b data-count="150" data-suf="+">150+</b><span>Projects delivered</span></div>
+        <div class="stat fade"><b data-count="4.9" data-dec="1" data-suf="/5">4.9/5</b><span>Client rating</span></div>
+        <div class="stat fade"><b data-count="2020" data-from="1990">2020</b><span>Founded</span></div>
+        <div class="stat fade"><b>2</b><span>Cities · Vizag &amp; Hyderabad</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFFERENT -->
+<section class="sec" style="padding-top:20px">
+  <div class="wrap">
+    <div class="diff-head rv">
+      <h2><span class="ln"><span>A different kind</span></span><span class="ln"><span class="dim">of agency.</span></span></h2>
+      <p class="dim fade">No unnecessary layers between you and the people doing the work. You talk to us, and we get it done.</p>
+    </div>
+    <div class="diff">
+      <% site.differentiators.forEach(d => { %>
+        <div class="diff-row fade"><span class="n"><%= d.n %></span><h3><%= d.title %></h3><p><%= d.text %></p></div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/faq') %>
+
+<!-- WORK STRIP -->
+<section class="sec" style="padding-bottom:0">
+  <div class="wrap diff-head rv">
+    <h2><span class="ln"><span>Selected work</span></span></h2>
+    <a href="/work" class="link">View all <span class="arrow">→</span></a>
+  </div>
+  <div class="strip"><div class="strip-track">
+    <% [...site.work, ...site.work].forEach(w => { %><a href="/work" class="tile"><img src="<%= w.img %>" alt="<%= w.title %>" loading="lazy"><span class="cap"><%= w.title %> · <%= w.cat %></span></a><% }) %>
+  </div></div>
+</section>
+
+<%- include('partials/cta') %>
+<%- include('partials/footer') %>
